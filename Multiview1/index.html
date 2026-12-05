@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Multiview 1 — AI chatbot search trends</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="lib/d3.min.js"></script> <!-- d3 v7.9 bundled locally; CDN alt: https://cdn.jsdelivr.net/npm/d3@7 -->
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <h1>Multiview 1: AI chatbot search interest, Nov 2023 – Nov 2026</h1>
+    <p class="sub">Google Trends weekly interest (0–100, scaled per state), averaged across 50 US states.</p>
+  </header>
+
+  <!-- Filter row: Category + Topic (single fixed category in the sample data) -->
+  <div class="controls">
+    <label>Category
+      <select id="category" disabled><option>AI chatbots</option></select>
+    </label>
+    <label class="toggle"><input type="checkbox" id="sqrt"> √ y-scale (spreads out small topics)</label>
+    <button id="reset-zoom">Reset time range</button>
+  </div>
+
+  <main class="views">
+    <!-- LEFT: Overview -->
+    <section class="panel" id="overview-panel">
+      <h2>Overview <span class="hint">scroll to zoom · drag to pan · click a line to select</span></h2>
+      <div class="chart-wrap"><svg id="overview"></svg></div>
+      <div class="chart-wrap"><svg id="context"></svg></div>
+      <p class="hint">Drag or resize the grey window above to set the time range shown in both views.</p>
+    </section>
+
+    <!-- RIGHT: Subset + more detail -->
+    <section class="panel" id="detail-panel">
+      <h2>Subset + detail <span class="hint" id="detail-hint"></span></h2>
+      <div class="chart-wrap"><svg id="detail"></svg></div>
+      <div id="detail-legend" class="legend"></div>
+    </section>
+  </main>
+
+  <!-- Bottom: topic chips -->
+  <div class="topics">
+    <button id="unselect-all">Unselect all</button>
+    <div id="chips"></div>
+    <span class="hint">Pick one or more topics to compare against the rest.</span>
+  </div>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>
